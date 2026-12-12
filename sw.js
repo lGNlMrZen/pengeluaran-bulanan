@@ -1,4 +1,4 @@
-const CACHE = 'pengeluaran-v11';
+const CACHE = 'pengeluaran-v12';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
