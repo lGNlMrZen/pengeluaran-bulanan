@@ -360,6 +360,23 @@ if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => {
   const target = document.getElementById('sec-transaksi');
   if (target) target.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start'});
 });
+
+// Sidebar collapse/expand (desktop)
+const shell = document.querySelector('.app-shell');
+const sidebarToggle = $('sidebarToggle');
+const SIDEBAR_KEY = 'sidebar-collapsed-v1';
+const setSidebar = collapsed => {
+  if (!shell) return;
+  shell.classList.toggle('sidebar-collapsed', collapsed);
+  if (sidebarToggle) {
+    sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+    sidebarToggle.setAttribute('aria-label', collapsed ? 'Tampilkan sidebar' : 'Sembunyikan sidebar');
+    sidebarToggle.title = collapsed ? 'Tampilkan sidebar' : 'Sembunyikan sidebar';
+  }
+  try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch (e) {}
+};
+try { if (localStorage.getItem(SIDEBAR_KEY) === '1') setSidebar(true); } catch (e) {}
+if (sidebarToggle) sidebarToggle.addEventListener('click', () => setSidebar(!shell.classList.contains('sidebar-collapsed')));
 $('bulan').addEventListener('change', () => {
   if (!/^\d{4}-\d{2}$/.test($('bulan').value)) $('bulan').value = periode(isoHariIni(), tutup);
   halaman = 1;

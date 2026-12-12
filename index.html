@@ -15,31 +15,33 @@
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar glass" aria-label="Navigasi utama">
+  <aside class="sidebar glass" id="sidebar" aria-label="Navigasi utama">
     <div class="sidebar-brand">
-      <div class="traffic" aria-hidden="true"><span class="t red"></span><span class="t yellow"></span><span class="t green"></span></div>
+      <div class="sidebar-topline">
+        <div class="traffic" aria-hidden="true"><span class="t red"></span><span class="t yellow"></span><span class="t green"></span></div>
+      </div>
       <div class="sidebar-app">
         <div class="app-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18"/><path d="M6 3.75 3 7.5l3 3.75"/><path d="M21 16.5H3"/><path d="M18 12.75 21 16.5 18 20.25"/></svg>
         </div>
-        <div>
+        <div class="sidebar-app-text">
           <div class="sidebar-title">Pengeluaran</div>
           <div class="sidebar-sub">Bulanan</div>
         </div>
       </div>
     </div>
     <nav class="sidebar-nav" aria-label="Bagian">
-      <a class="side-item active" href="#sec-ringkas" data-nav="ringkas">
+      <a class="side-item active" href="#sec-ringkas" data-nav="ringkas" title="Ringkasan">
         <span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
-        <span>Ringkasan</span>
+        <span class="side-label">Ringkasan</span>
       </a>
-      <a class="side-item" href="#sec-grafik" data-nav="grafik">
+      <a class="side-item" href="#sec-grafik" data-nav="grafik" title="Grafik">
         <span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span>
-        <span>Grafik</span>
+        <span class="side-label">Grafik</span>
       </a>
-      <a class="side-item" href="#sec-transaksi" data-nav="transaksi">
+      <a class="side-item" href="#sec-transaksi" data-nav="transaksi" title="Transaksi">
         <span class="side-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h13"/><path d="M7 12h13"/><path d="M7 17h13"/><circle cx="4" cy="7" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="17" r=".8" fill="currentColor" stroke="none"/></svg></span>
-        <span>Transaksi</span>
+        <span class="side-label">Transaksi</span>
       </a>
     </nav>
     <div class="sidebar-foot">
@@ -54,6 +56,9 @@
   <div class="main-col">
     <header class="toolbar glass reveal">
       <div class="toolbar-left">
+        <button type="button" class="ghost icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Sembunyikan sidebar" aria-expanded="true" aria-controls="sidebar" title="Sembunyikan sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9 4.5v15"/></svg>
+        </button>
         <button type="button" class="ghost icon-btn mobile-menu" id="mobileMenuBtn" aria-label="Ke bagian" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
